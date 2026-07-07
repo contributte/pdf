@@ -35,19 +35,6 @@ To install latest version of `contributte/pdf` use [Composer](https://getcompose
 composer require contributte/pdf
 ```
 
-## Contents
-
-- [Usage - how use it](#usage)
-    - [How to prepare PDF from template](#how-to-prepare-pdf-from-template)
-    - [Save file to server](#save-file-to-server)
-    - [Attach file to an email](#attach-file-to-an-email)
-    - [Force file to download](#force-file-to-download)
-    - [Force file to display in a browser](#force-file-to-display-in-a-browser)
-    - [Set a pdf background easily](#set-a-pdf-background-easily)
-    - [Create pdf with latte only](#create-pdf-with-latte-only)
-    - [Configuration of custom fonts for mPDF](#configuration-of-custom-fonts-for-mpdf)
-    - [Configuration of custom temp dir for mPDF in PdfResponse](#configuration-of-custom-temp-dir-for-mpdf-in-pdfresponse)
-
 ## Usage
 
 ### How to prepare PDF from template
@@ -61,12 +48,12 @@ public function actionPdf()
 	$template = $this->createTemplate();
 	$template->setFile(__DIR__ . "/path/to/template.latte");
 	$template->someValue = 123;
-	// Tip: In template to make a new page use <pagebreak>
+	// Tip: use <pagebreak> in the template to start a new page.
 
 	$pdf = new PdfResponse($template);
 
 	// optional
-	$pdf->documentTitle = date("Y-m-d") . " My super title"; // creates filename 2012-06-30-my-super-title.pdf
+	$pdf->documentTitle = date("Y-m-d") . " Monthly report"; // creates filename 2012-06-30-monthly-report.pdf
 	$pdf->pageFormat = "A4-L"; // wide format
 	$pdf->getMPDF()->setFooter("|© www.mysite.com|"); // footer
 
@@ -145,7 +132,7 @@ public function actionPdf()
 }
 ```
 
-### Set a pdf background easily
+### Set a PDF background
 
 ```php
 use Contributte\PdfResponse\PdfResponse;
@@ -169,7 +156,7 @@ public function actionPdf()
 }
 ```
 
-### Create pdf with latte only
+### Create PDF with Latte only
 
 ```php
 use Contributte\PdfResponse\PdfResponse;
