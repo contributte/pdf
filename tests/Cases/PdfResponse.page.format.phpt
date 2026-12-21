@@ -4,6 +4,7 @@ namespace Tests\Cases;
 
 use Contributte\PdfResponse\Exceptions\InvalidStateException;
 use Contributte\PdfResponse\PdfResponse;
+use Contributte\Tester\Environment;
 use Contributte\Tester\Toolkit;
 use Nette\Http\Request;
 use Nette\Http\Response;
@@ -15,6 +16,7 @@ $origData = file_get_contents(__DIR__ . '/templates/example1.htm');
 
 Toolkit::test(function () use ($origData): void {
 	$fileResponse = new PdfResponse($origData);
+	$fileResponse->mpdfConfig['tempDir'] = Environment::getTestDir();
 	$fileResponse->setSaveMode(PdfResponse::INLINE);
 	$fileResponse->setPageOrientation(PdfResponse::ORIENTATION_LANDSCAPE);
 	$fileResponse->setPageFormat('A4-L');
@@ -29,6 +31,7 @@ Toolkit::test(function () use ($origData): void {
 
 Toolkit::test(function () use ($origData): void {
 	$fileResponse = new PdfResponse($origData);
+	$fileResponse->mpdfConfig['tempDir'] = Environment::getTestDir();
 	$fileResponse->getMPDF();
 
 	Assert::exception(

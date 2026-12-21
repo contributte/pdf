@@ -12,6 +12,7 @@ require __DIR__ . '/../bootstrap.php';
 Toolkit::test(function (): void {
 	$origData = file_get_contents(__DIR__ . '/templates/example1.htm');
 	$fileResponse = new PdfResponse($origData);
+	$fileResponse->mpdfConfig['tempDir'] = Environment::getTestDir();
 	$fileResponse->setSaveMode(PdfResponse::DOWNLOAD);
 	$fileResponse->save(Environment::getTestDir(), 'under_scored.pdf');
 
