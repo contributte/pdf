@@ -3,6 +3,7 @@
 namespace Tests\Cases;
 
 use Contributte\PdfResponse\PdfResponse;
+use Contributte\Tester\Environment;
 use Contributte\Tester\Toolkit;
 use Nette\Http\Request;
 use Nette\Http\Response;
@@ -14,6 +15,7 @@ require __DIR__ . '/../bootstrap.php';
 Toolkit::test(function (): void {
 	$origData = file_get_contents(__DIR__ . '/templates/example2.htm');
 	$fileResponse = new PdfResponse($origData);
+	$fileResponse->mpdfConfig['tempDir'] = Environment::getTestDir();
 	$fileResponse->setSaveMode(PdfResponse::INLINE);
 	$fileResponse->ignoreStylesInHTMLDocument = true;
 
